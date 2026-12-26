@@ -15,7 +15,7 @@
 
 ## 📥 下载安装
 
-到 [Releases](../../releases) 页面下载最新版 `app-release.apk`,传到手机安装(需允许"未知来源")。
+到 [Releases](../../releases) 页面下载最新版 `ZCodeMobile-v<版本号>.apk`(如 `ZCodeMobile-v1.0.1.apk`),传到手机安装(需允许"未知来源")。
 
 - 系统要求:Android 8.0(API 26)及以上
 - 无 Google Play 服务依赖,国产 ROM 均可使用
@@ -62,7 +62,7 @@
 git clone https://github.com/liruiqing76/zcode-mobile.git
 cd zcode-mobile
 ./gradlew assembleRelease
-# 产物: app/build/outputs/apk/release/app-release.apk
+# 产物: app/build/outputs/apk/release/ZCodeMobile-v1.0.1.apk
 ```
 
 每次 push 到 `main` 会触发 GitHub Actions 构建并上传 APK 产物;打 `v*` 标签会自动把 APK 附到对应 Release。
@@ -70,6 +70,14 @@ cd zcode-mobile
 ## 🔏 签名说明
 
 仓库**有意**内置了公开的 release 签名密钥(`app/release.keystore`,口令见 `app/build.gradle.kts`):本应用是无敏感数据的 WebView 壳,公开密钥换取两点收益——任何人可复现官方一致的签名构建、用户跨版本可平滑覆盖升级。若你 fork 后自行发布,建议换成自己的密钥。
+
+## ⚖️ 项目声明
+
+- **非官方声明**:本项目是社区开源工具,与 ZCode / Z.ai 官方**无任何隶属或合作关系**;「ZCode」「Z.ai」相关名称与商标归其权利人所有,本项目中仅用于说明兼容对象。
+- **数据声明**:本 App 不收集、不上传任何用户数据,无广告、无埋点;连接密钥仅加密存储在你的手机本地。
+- **使用风险**:软件按「现状」提供,不附带任何明示或暗示的担保。使用官方远程访问通道时,请遵守 ZCode 服务条款及当地法律法规。
+
+参与贡献请阅读 [CONTRIBUTING.md](CONTRIBUTING.md);安全问题请按 [SECURITY.md](SECURITY.md) 私下报告;版本变化见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 📄 开源协议
 
