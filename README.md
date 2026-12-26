@@ -59,7 +59,7 @@
 环境要求:JDK 17、Android SDK(platform 34)。
 
 ```bash
-git clone https://github.com/liruiqing/zcode-mobile.git
+git clone https://github.com/liruiqing76/zcode-mobile.git
 cd zcode-mobile
 ./gradlew assembleRelease
 # 产物: app/build/outputs/apk/release/app-release.apk
