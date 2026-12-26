@@ -1,3 +1,5 @@
+import com.android.build.api.variant.impl.VariantOutputImpl
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -38,6 +40,17 @@ android {
     }
     kotlinOptions {
         jvmTarget = "17"
+    }
+}
+
+// 发布产物文件名:ZCodeMobile-v<版本号>.apk(替代 Gradle 默认的 app-release.apk)
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.outputs.forEach { output ->
+            (output as VariantOutputImpl).outputFileName.set(
+                "ZCodeMobile-v${output.versionName.get()}.apk"
+            )
+        }
     }
 }
 
