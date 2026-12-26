@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">ZCode Mobile</string>
+
+    <!-- 主界面:连接错误浮层 -->
+    <string name="error_title">连接已断开</string>
+    <string name="retry_now">立即重试</string>
+    <string name="update_connection">更新连接（重新扫码）</string>
+    <string name="menu">菜单</string>
+
+    <!-- 首次配置页 -->
+    <string name="connect_title">连接到电脑端 ZCode</string>
+    <string name="connect_hint">打开电脑端 ZCode 的「远程访问 / 移动端」设置，复制完整链接粘贴到下面，或直接扫描它显示的二维码。</string>
+    <string name="connect_url_hint">https://zcode.z.ai/remote/v4?…</string>
+    <string name="scan_qr">扫描二维码</string>
+    <string name="paste_link">粘贴链接</string>
+    <string name="save_connect">保存并连接</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 自适应图标前景:居中的 "Z" 字(几何中心对齐 108 画布中心 54,54) -->
+    <path
+        android:fillColor="#7AA2F7"
+        android:pathData="M36,32 h36 v9 l-22,26 h22 v9 h-36 v-9 l22,-26 h-22 z" />
+</vector>

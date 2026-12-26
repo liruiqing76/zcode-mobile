@@ -1,0 +1,50 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+
+android {
+    namespace = "com.leslie.zcodemobile"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.leslie.zcodemobile"
+        minSdk = 26
+        targetSdk = 34
+        versionCode = 2
+        versionName = "1.0.1"
+    }
+
+    signingConfigs {
+        // 签名密钥随仓库公开(见 README「签名说明」):
+        // 本应用为 WebView 壳、无任何敏感数据,公开密钥换取人人可复现构建与跨版本平滑升级
+        create("release") {
+            storeFile = file("release.keystore")
+            storePassword = "zcodemobile"
+            keyAlias = "zcodemobile"
+            keyPassword = "zcodemobile"
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    // URL 里含连接密钥,用加密存储
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
+    // 扫码(不依赖 Google Play 服务)
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+}
