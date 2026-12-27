@@ -19,7 +19,9 @@ import android.webkit.WebViewClient
 import android.widget.ImageButton
 import android.widget.PopupMenu
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
@@ -257,9 +259,13 @@ class MainActivity : AppCompatActivity() {
         popup.menu.add(getString(R.string.update_connection))
         popup.menu.add("重新加载")
         popup.menu.add("重新配置")
+        popup.menu.add(getString(R.string.check_update))
+        popup.menu.add(getString(R.string.about))
         popup.setOnMenuItemClickListener { item ->
             when (item.title) {
                 getString(R.string.update_connection) -> launchScan()
+                getString(R.string.check_update) -> checkForUpdate()
+                getString(R.string.about) -> showAbout()
                 "重新配置" -> {
                     ConnectionStore.clear(this)
                     startActivity(Intent(this, ConnectActivity::class.java))
@@ -270,6 +276,76 @@ class MainActivity : AppCompatActivity() {
             true
         }
         popup.show()
+    }
+
+    // ---- 检查更新 / 关于 ----
+
+    private fun checkForUpdate() {
+        Toast.makeText(this, "正在检查更新…", Toast.LENGTH_SHORT).show()
+        Thread {
+            try {
+                val info = UpdateChecker.fetchLatest()
+                val isNewer = UpdateChecker.compareVersion(info.tagName, BuildConfig.VERSION_NAME) > 0
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    if (isNewer) showUpdateDialog(info)
+                    else Toast.makeText(
+                        this,
+                        "已是最新版本（v${BuildConfig.VERSION_NAME}）",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    Toast.makeText(
+                        this,
+                        "检查更新失败：${e.message ?: "网络错误"}\n请检查网络后重试",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }.start()
+    }
+
+    private fun showUpdateDialog(info: UpdateChecker.ReleaseInfo) {
+        val notes = info.body.trim().lines().take(8).joinToString("\n")
+        val message = buildString {
+            append("最新版本：${info.tagName}\n")
+            append("当前版本：v${BuildConfig.VERSION_NAME}\n")
+            if (notes.isNotBlank()) append("\n").append(notes)
+        }
+        AlertDialog.Builder(this)
+            .setTitle("发现新版本")
+            .setMessage(message)
+            .setPositiveButton("下载 APK") { _, _ -> openExternal(info.apkUrl ?: info.htmlUrl) }
+            .setNeutralButton("Releases 页面") { _, _ -> openExternal(info.htmlUrl) }
+            .setNegativeButton("稍后", null)
+            .show()
+    }
+
+    private fun showAbout() {
+        val message = "ZCode Mobile v${BuildConfig.VERSION_NAME}\n\n" +
+            "把 ZCode 电脑端的「远程访问」装进独立 Android App 的开源 WebView 壳。\n\n" +
+            "GitHub：github.com/liruiqing76/zcode-mobile\n" +
+            "开源协议：MIT\n\n" +
+            "非官方工具，与 ZCode / Z.ai 官方无隶属关系。"
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.about))
+            .setMessage(message)
+            .setPositiveButton("打开 GitHub") { _, _ ->
+                openExternal("https://github.com/liruiqing76/zcode-mobile")
+            }
+            .setNegativeButton("关闭", null)
+            .show()
+    }
+
+    private fun openExternal(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: Exception) {
+            Toast.makeText(this, "没有可用的浏览器", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun launchScan() {

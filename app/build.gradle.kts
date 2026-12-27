@@ -13,8 +13,8 @@ android {
         applicationId = "com.leslie.zcodemobile"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
     }
 
     signingConfigs {
@@ -33,6 +33,10 @@ android {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("release")
         }
+    }
+    buildFeatures {
+        // 检查更新/关于 需要 BuildConfig.VERSION_NAME
+        buildConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
